@@ -1,0 +1,89 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  CW032: daily 03:05 UTC trigger for scheduled press releases. Calls GitHub's
+  workflow_dispatch API for deploy.yml with press_only=true, so due releases
+  publish on time without depending on GitHub's own (late) cron. The run
+  deploys only if a due release is missing from the live site; otherwise it
+  does nothing. Nothing is committed to main.
+
+Parameters:
+  GitHubToken:
+    Type: String
+    NoEcho: true
+    Description: >-
+      Fine-grained GitHub token, repository Walkerma75/taraniscapital-website
+      only, permission "Actions: Read and write" (nothing else). Stored by
+      EventBridge in Secrets Manager.
+  ScheduleExpression:
+    Type: String
+    Default: cron(5 3 * * ? *)
+    Description: When to call GitHub (UTC). Default is 03:05 UTC daily.
+
+Resources:
+  GitHubConnection:
+    Type: AWS::Events::Connection
+    Properties:
+      Name: taranis-press-github
+      Description: GitHub token for the press workflow_dispatch call (CW032)
+      AuthorizationType: API_KEY
+      AuthParameters:
+        ApiKeyAuthParameters:
+          ApiKeyName: Authorization
+          ApiKeyValue: !Sub 'Bearer ${GitHubToken}'
+        InvocationHttpParameters:
+          HeaderParameters:
+            - Key: Accept
+              Value: application/vnd.github+json
+              IsValueSecret: false
+            - Key: X-GitHub-Api-Version
+              Value: '2022-11-28'
+              IsValueSecret: false
+
+  DispatchDestination:
+    Type: AWS::Events::ApiDestination
+    Properties:
+      Name: taranis-press-dispatch
+      ConnectionArn: !GetAtt GitHubConnection.Arn
+      HttpMethod: POST
+      InvocationEndpoint: https://api.github.com/repos/Walkerma75/taraniscapital-website/actions/workflows/deploy.yml/dispatches
+      InvocationRateLimitPerSecond: 1
+
+  InvokeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: events.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: invoke-press-dispatch
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: events:InvokeApiDestination
+                Resource: !GetAtt DispatchDestination.Arn
+
+  DailyRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: taranis-press-daily-dispatch
+      Description: Daily scheduled-press check for taraniscapital.com (CW032)
+      ScheduleExpression: !Ref ScheduleExpression
+      State: ENABLED
+      Targets:
+        - Id: github-dispatch
+          Arn: !GetAtt DispatchDestination.Arn
+          RoleArn: !GetAtt InvokeRole.Arn
+          Input: '{"ref":"main","inputs":{"press_only":"true"}}'
+          RetryPolicy:
+            MaximumRetryAttempts: 10
+            MaximumEventAgeInSeconds: 3600
+
+Outputs:
+  RuleName:
+    Value: !Ref DailyRule
+  ApiDestinationArn:
+    Value: !GetAtt DispatchDestination.Arn

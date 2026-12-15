@@ -7,7 +7,18 @@ on:
   # Manual trigger: re-tags every object's metadata and (because the dispatch
   # event carries no "before" SHA) flushes the whole CDN — see the invalidation
   # step. Use this to recover from a bad cache/content-type state at the edge.
+  #
+  # press_only=true makes a manual run behave like a scheduled one instead:
+  # it deploys only if a due press release is missing from the live site, and
+  # invalidates only the press paths (no full flush). An AWS EventBridge rule
+  # (infra/press-dispatch-eventbridge.yml) calls this daily at 03:05 UTC,
+  # because GitHub's own schedule fires many hours late on this repo (CW032).
   workflow_dispatch:
+    inputs:
+      press_only:
+        description: 'Scheduled-press check only (deploy only if a due release is missing; no full CDN flush)'
+        type: boolean
+        default: false
   # Scheduled press releases (content/press sources dated in the future) go
   # live at 06:00 Riyadh time (03:00 UTC) on their date. This daily run checks
   # whether any due release is missing from the live site and, only if so,
@@ -33,10 +44,10 @@ env:
   CACHE_META: "public, max-age=3600"
 
 jobs:
-  # Scheduled runs only: is any due press release not yet live? If none, the
-  # deploy job is skipped and nothing changes.
+  # Scheduled and press_only runs only: is any due press release not yet
+  # live? If none, the deploy job is skipped and nothing changes.
   scheduled-press-gate:
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.press_only)
     runs-on: ubuntu-latest
     outputs:
       publish: ${{ steps.due.outputs.publish }}
@@ -59,9 +70,9 @@ jobs:
 
   deploy:
     needs: scheduled-press-gate
-    # Push / manual runs: always (the gate is skipped). Scheduled runs: only
-    # when the gate found a due release that is not live yet.
-    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.scheduled-press-gate.outputs.publish == 'true') }}
+    # Push / plain manual runs: always (the gate is skipped). Scheduled and
+    # press_only runs: only when the gate found a due release not live yet.
+    if: ${{ !cancelled() && ((github.event_name != 'schedule' && !inputs.press_only) || needs.scheduled-press-gate.outputs.publish == 'true') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code (full history for diff)
@@ -294,10 +305,10 @@ jobs:
           # the zero SHA so compute-invalidations.sh emits "/*" for every
           # distribution — a deliberate full CDN flush for recovery runs.
           : "${BEFORE:=0000000000000000000000000000000000000000}"
-          # Scheduled runs carry no "before" SHA either, but must NOT flush the
-          # whole CDN: diff nothing here and invalidate only the press paths
-          # added below.
-          if [ "${{ github.event_name }}" = "schedule" ]; then BEFORE="$AFTER"; fi
+          # Scheduled and press_only runs carry no "before" SHA either, but
+          # must NOT flush the whole CDN: diff nothing here and invalidate only
+          # the press paths added below.
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.press_only }}" = "true" ]; then BEFORE="$AFTER"; fi
           bash infra/compute-invalidations.sh "$BEFORE" "$AFTER" > /tmp/invals.txt
           # Scheduled press releases rendered by this run are not in the git
           # diff: add their pages plus the listing and sitemap explicitly.
