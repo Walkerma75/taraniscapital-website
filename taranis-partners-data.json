@@ -89,7 +89,7 @@
         "fintech": { "shown": false },
         "biotech": {
           "shown": true,
-          "description": "Health Engineering Life Science Innovation Exchange — a biotech accelerator providing early-stage ventures with mentorship, infrastructure and market access. Helix8 co-designed the Fund's HELIX8 questionnaire, supports CASS scoring, and delivers ongoing localisation support and institutional partnerships to portfolio companies across the Kingdom's biotech ecosystem."
+          "description": "Health Engineering Life Science Innovation Exchange, a biotech accelerator in the Kingdom providing early-stage ventures with mentorship, infrastructure and market access, and offering localisation support and institutional partnerships to companies across the Kingdom's biotech ecosystem."
         },
         "datacentre": { "shown": false },
         "property": { "shown": false },

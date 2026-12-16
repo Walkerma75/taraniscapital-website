@@ -86,10 +86,11 @@ DEFAULT_BOILERPLATE = [
     {
         "title": "About Taranis Capital",
         "body": (
-            "Taranis Capital is an investment firm deploying disciplined "
-            "capital and knowledge leadership across emerging markets and "
-            "high-growth sectors including fintech, biotech, datacentres, "
-            "disruptive technology, and real estate."
+            "Taranis Capital Ltd is a UK-registered company (England and "
+            "Wales, 17641023) that sponsors, sources for and advises "
+            "investment fund platforms across the MENA region, Saudi Arabia, "
+            "Africa and Europe. It is not authorised or regulated by any "
+            "financial regulator and does not provide investment advice."
         ),
     }
 ]

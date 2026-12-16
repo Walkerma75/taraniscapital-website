@@ -1,11 +1,11 @@
 # Taranis Capital - llms.txt
 
-Company: Taranis Capital Limited
+Company: Taranis Capital Ltd (England and Wales, 17641023)
 
-Description: Taranis Capital is a venture capital and strategic investment firm specialising in high-growth sectors across emerging markets. We combine disciplined capital deployment with ethical governance to create lasting value.
+Description: Taranis Capital sponsors, sources for and advises fund platforms in high-growth sectors across emerging markets. It is not authorised or regulated by any financial regulator, does not manage funds and does not provide investment advice. Each fund is or will be managed by a licensed fund manager.
 
 What We Do:
-- Venture capital investment and strategic advisory
+- Fund platform sponsorship, sourcing and strategic advisory
 - Focus sectors: Fintech, Biotech, Datacentres, Property, and Ecosystem Development
 - Geographic focus: MENA region, Africa, and Europe
 - Ethical governance and ESG-aligned investment approach
@@ -15,7 +15,7 @@ Key People:
 
 Key Links:
 - Main Website: https://taraniscapital.com
-- Biotech Fund: https://biotech.taraniscapital.com
+- Biotech Growth Fund (pending CMA approval; fund manager J.AWAN CAPITAL): https://biotech.taraniscapital.com
 - Helix8: https://helix-8.com
 - WISE Initiative: https://wiseinit.org
 
