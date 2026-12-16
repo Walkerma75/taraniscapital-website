@@ -1715,6 +1715,46 @@ a { text-decoration: none; color: inherit; transition: color 0.3s ease; }
   margin-bottom: 20px;
 }
 
+/* Fund status badge and Taranis role line (CW033) */
+.fund-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--tc-gold);
+  border-radius: 999px;
+  color: var(--tc-gold);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.fund-card-header .fund-status {
+  display: table;
+  margin-top: 12px;
+}
+
+.page-hero .fund-status,
+.fund-hero .fund-status {
+  margin-bottom: 16px;
+}
+
+.fund-card-body p.fund-role,
+.fund-role {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--tc-charcoal);
+  border-left: 2px solid var(--tc-gold);
+  padding-left: 12px;
+  margin: -8px 0 20px;
+}
+
+.page-hero .fund-role,
+.fund-hero .fund-role {
+  color: rgba(255,255,255,0.75);
+  margin: 16px 0 0;
+}
+
 .fund-highlights {
   list-style: none;
   display: flex;
