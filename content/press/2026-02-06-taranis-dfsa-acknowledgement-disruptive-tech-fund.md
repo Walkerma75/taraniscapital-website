@@ -1,4 +1,5 @@
 ---
+unlisted: true  # CW033 follow-up 2026-12-17: hidden from press.html and sitemap, page still reachable by URL
 slug: 2026-02-06-taranis-dfsa-acknowledgement-disruptive-tech-fund
 date: 2026-02-06
 headline: Taranis Capital Receives DFSA Acknowledgement for Disruptive Tech Fund

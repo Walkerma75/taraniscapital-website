@@ -1,4 +1,5 @@
 ---
+unlisted: true  # CW033 follow-up 2026-12-17: hidden from press.html and sitemap, page still reachable by URL
 slug: 2025-03-05-taranis-dfsa-licence-cio-appointment
 date: 2025-03-05
 headline: Taranis Capital Secures DFSA Licence, Appoints Dr Bijna Kotak Dasani MBE as CIO

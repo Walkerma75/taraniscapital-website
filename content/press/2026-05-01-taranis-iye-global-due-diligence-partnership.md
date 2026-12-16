@@ -1,4 +1,5 @@
 ---
+unlisted: true  # CW033 follow-up 2026-12-17: hidden from press.html and sitemap, page still reachable by URL
 slug: 2026-05-01-taranis-iye-global-due-diligence-partnership
 date: 2026-05-01
 headline: Taranis Capital Announces Strategic Partnership with IYE Global to Strengthen Risk, Integrity, and Institutional Due Diligence Framework

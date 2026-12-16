@@ -1,4 +1,5 @@
 ---
+unlisted: true  # CW033 follow-up 2026-12-17: hidden from press.html and sitemap, page still reachable by URL
 slug: 2026-09-16-taranis-welcomes-timi-orija-senior-development-director
 date: 2026-09-16
 headline: Taranis Capital Welcomes Timi Orija as Senior Development Director

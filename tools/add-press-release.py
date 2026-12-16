@@ -353,7 +353,14 @@ def render_html(meta, body_html, *, is_template=False):
             f'margin-bottom:12px;">{strapline}</p>'
         )
 
-    noindex = '<meta name="robots" content="noindex, nofollow">' if is_template else ""
+    if is_template:
+        noindex = '<meta name="robots" content="noindex, nofollow">'
+    elif meta.get("unlisted"):
+        # Unlisted: the page stays reachable by its URL, but has no card on
+        # press.html, no sitemap entry, and asks search engines not to index it.
+        noindex = '<meta name="robots" content="noindex">'
+    else:
+        noindex = ""
 
     replacements = {
         "{{HEADLINE}}": meta["headline"],
@@ -379,7 +386,23 @@ def render_html(meta, body_html, *, is_template=False):
     return out
 
 
+def remove_press_card(slug):
+    """Drop this slug's card from press.html (used for unlisted releases)."""
+    html = PRESS_LISTING.read_text(encoding="utf-8")
+    html = re.sub(
+        r'\n      <article class="press-card">(?:(?!</article>).)*?<a href="/press/'
+        + re.escape(slug) + r'"(?:(?!</article>).)*?</article>\n',
+        "",
+        html,
+        flags=re.DOTALL,
+    )
+    PRESS_LISTING.write_text(html, encoding="utf-8")
+
+
 def update_press_listing(meta):
+    if meta.get("unlisted"):
+        remove_press_card(meta["slug"])
+        return
     html = PRESS_LISTING.read_text(encoding="utf-8")
 
     # Remove placeholder card if present
