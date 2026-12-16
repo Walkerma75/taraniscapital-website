@@ -43,6 +43,7 @@ EXCLUDE_DIRS = {
     "css", "js", "images", "fonts",
 }
 EXCLUDE_FILES = {"404.html", "_template.html"}
+NOINDEX_RE = re.compile(r'<meta\s+name="robots"\s+content="[^"]*noindex', re.I)
 
 # Per-page crawl hints, by exact clean path.
 EXACT_HINTS = {
@@ -164,6 +165,11 @@ def discover():
         if any(p in EXCLUDE_DIRS for p in parts):
             continue
         if path.name in EXCLUDE_FILES:
+            continue
+        # Pages that ask not to be indexed (e.g. unlisted press releases)
+        # stay reachable by URL but are kept out of the sitemap.
+        head = path.read_text(encoding="utf-8", errors="ignore")[:6000]
+        if NOINDEX_RE.search(head):
             continue
         pages.append("/".join(parts))
     pages.sort(key=sort_key)

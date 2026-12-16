@@ -1,4 +1,5 @@
 ---
+unlisted: true  # CW033 follow-up 2026-12-17: hidden from press.html and sitemap, page still reachable by URL
 slug: 2026-03-26-taranis-gcc-global-epicentre-data-centres-biotech
 date: 2026-03-26
 headline: Taranis Capital Identifies GCC as Global Epicentre for Data Centres and Biotech

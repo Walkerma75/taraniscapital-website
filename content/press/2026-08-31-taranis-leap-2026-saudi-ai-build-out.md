@@ -1,4 +1,5 @@
 ---
+unlisted: true  # CW033 follow-up 2026-12-17: hidden from press.html and sitemap, page still reachable by URL
 slug: 2026-08-31-taranis-leap-2026-saudi-ai-build-out
 date: 2026-08-31
 headline: LEAP 2026 &mdash; Reading Saudi Arabia&rsquo;s AI Build-Out from the Capital Side

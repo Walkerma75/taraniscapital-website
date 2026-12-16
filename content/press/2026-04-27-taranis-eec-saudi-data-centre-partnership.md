@@ -1,4 +1,5 @@
 ---
+unlisted: true  # CW033 follow-up 2026-12-17: hidden from press.html and sitemap, page still reachable by URL
 slug: 2026-04-27-taranis-eec-saudi-data-centre-partnership
 date: 2026-04-27
 headline: Taranis Capital and Emaar Executive Company Sign Strategic Partnership to Develop Next-Generation Data Centre Infrastructure in Saudi Arabia

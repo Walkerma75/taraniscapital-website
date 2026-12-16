@@ -1,4 +1,5 @@
 ---
+unlisted: true  # CW033 follow-up 2026-12-17: hidden from press.html and sitemap, page still reachable by URL
 slug: 2026-03-05-taranis-global-investor-newsletter
 date: 2026-03-05
 headline: Taranis Capital Launches Exclusive Global Investor Newsletter for Strategic Insights
